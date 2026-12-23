@@ -12,3 +12,13 @@
 /* Feedback submission */
 .feedback-form-panel{margin-top:35px;padding:30px;background:var(--light);border-left:5px solid var(--yellow);max-width:820px}.feedback-form-panel>p{color:var(--muted)}.feedback-form{margin-top:22px;position:relative}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}.form-field{display:flex;flex-direction:column;margin-bottom:18px;gap:6px}.form-field label{font-weight:700;font-size:.94rem}.form-field input,.form-field select,.form-field textarea{font:inherit;padding:11px 12px;border:1px solid #a6a8a5;background:white;border-radius:3px;min-width:0;width:100%;color:var(--ink)}.form-field textarea{resize:vertical;min-height:120px}.form-field [aria-invalid=true]{border-color:#a12c26}.field-error{font-size:.85rem;color:#94251f}.form-error,.form-success{padding:15px 18px;margin:0 0 20px;border-left:4px solid}.form-error{border-color:#a12c26;background:#fce9e7;color:#85241f}.form-success{border-color:#277846;background:#e1f1e7;color:#245c35}.form-trap{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}.form-privacy{font-size:.86rem;color:var(--muted);max-width:650px}.feedback-form button{cursor:pointer}
 @media(max-width:600px){.feedback-form-panel{padding:20px}.form-grid{grid-template-columns:1fr}}
+
+/* Services photography; scoped to the existing six feature cards. */
+.services-photo-grid .photo-service{padding:0;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-start;min-width:0}
+.services-photo-grid .service-photo{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-bottom:1px solid var(--line)}
+.services-photo-grid .service-copy{padding:24px;flex:1;display:flex;flex-direction:column;align-items:flex-start}
+.services-photo-grid .service-copy a{margin-top:12px}
+.services-photo-grid .service-call .service-copy{justify-content:center}
+.services-photo-grid .service-call .service-copy p{margin-bottom:0}
+.stock-disclosure{font-size:.78rem;color:var(--muted);margin:12px 0 0}
+@media(max-width:600px){.services-photo-grid .service-copy{padding:20px}}
