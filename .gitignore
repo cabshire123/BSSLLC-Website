@@ -1,0 +1,16 @@
+.env
+.env.*
+private/
+database.php
+config.local.php
+exports/
+backups/
+migration-export*/
+*Historical-Import*.sql
+*.mdb
+*.accdb
+*.key
+*.pem
+*.log
+*.zip
+.htpasswd
