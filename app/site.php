@@ -47,17 +47,33 @@ function bssllcPublicDatabase(): PDO
     return bssllcDatabase();
 }
 
-function bssllcCatalog(string $search = ''): array
+function bssllcCatalogTypes(): array
 {
-    $pdo = bssllcPublicDatabase();
-    $sql = "SELECT work_type, work_category FROM services
-              WHERE is_active = 1 AND work_type IS NOT NULL AND TRIM(work_type) <> ''";
-    $parameters = [];
-    if ($search !== '') {
-        $sql .= " AND (LOCATE(?, work_type) > 0 OR LOCATE(?, COALESCE(work_category, '')) > 0)";
-        $parameters = [$search, $search];
+    return ['Program Development & Implementation', 'Service', 'Training Courses'];
+}
+
+function bssllcCatalog(string $search = '', array $types = []): array
+{
+    return bssllcCatalogRows(bssllcPublicDatabase(), $search, $types);
+}
+
+function bssllcCatalogRows(PDO $pdo, string $search = '', array $types = []): array
+{
+    $types = $types ?: bssllcCatalogTypes();
+    foreach ($types as $type) {
+        if (!in_array($type, bssllcCatalogTypes(), true)) {
+            throw new InvalidArgumentException('Invalid catalog classification.');
+        }
     }
-    $sql .= ' ORDER BY display_order, work_type, id LIMIT 500';
+    $sql = "SELECT work_type, work_category FROM services
+              WHERE is_active = 1 AND work_category IS NOT NULL AND TRIM(work_category) <> ''
+              AND work_type IN (" . implode(',', array_fill(0, count($types), '?')) . ")";
+    $parameters = array_values($types);
+    if ($search !== '') {
+        $sql .= " AND (LOCATE(?, work_type) > 0 OR LOCATE(?, work_category) > 0)";
+        array_push($parameters, $search, $search);
+    }
+    $sql .= ' ORDER BY display_order, work_category, id LIMIT 500';
     $stmt = $pdo->prepare($sql);
     $stmt->execute($parameters);
     return $stmt->fetchAll();

@@ -9,3 +9,34 @@
     <article class="service service-call"><h3>Discuss your operation</h3><p>Our team can help determine which services meet your needs.</p><a href="contact.php">Contact Bulldog →</a></article>
   </div>
 </section>
+
+<?php
+$serviceError = false;
+$serviceRows = [];
+try {
+    $serviceRows = bssllcCatalog('', ['Program Development & Implementation', 'Service']);
+} catch (Throwable $e) {
+    $serviceError = true;
+    error_log('BSSLLC service catalog query unavailable');
+}
+?>
+<section class="section wrap">
+  <h2 class="page-heading">Safety program and service catalog</h2>
+  <?php if ($serviceError): ?>
+    <div class="notice">The catalog is temporarily unavailable. Contact our office for service information.</div>
+  <?php elseif (!$serviceRows): ?>
+    <div class="notice">Our online service catalog is being updated. Contact our office for details.</div>
+  <?php else: ?>
+    <?php foreach (['Program Development & Implementation', 'Service'] as $classification): ?>
+      <?php $items = array_filter($serviceRows, static fn(array $row): bool => $row['work_type'] === $classification); ?>
+      <?php if ($items): ?>
+      <h3><?= bssllcEscape($classification === 'Service' ? 'Services' : $classification) ?></h3>
+      <div class="services-grid">
+        <?php foreach ($items as $row): ?>
+        <article class="service"><h3><?= bssllcEscape($row['work_category']) ?></h3></article>
+        <?php endforeach; ?>
+      </div>
+      <?php endif; ?>
+    <?php endforeach; ?>
+  <?php endif; ?>
+</section>

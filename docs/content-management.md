@@ -1,0 +1,6 @@
+# BSSLLC v0.5 — Catalog and news approval
+Base: feature/admin-moderation, ac7ee80.
+No schema migration. No automatic activation, import, deletion or publication.
+Training uses work_type = Training Courses; services uses Program Development & Implementation and Service. work_category is the title. Duplicate titles across classifications are valid.
+The existing administrator login links to admin-content.php. Each record can be reviewed and activated/deactivated or published/hidden/returned to pending. Publication requires explicit approval and a fresh record version. Changes are transactionally audited. Original text and IDs are not edited. Titles containing control characters require later content correction. Other spelling or content issues require human review; existing news URLs are not made clickable or publicly displayed.
+Run bin/verify-content.php against development before deployment only while all imported catalog and news records remain private. Its writes are rolled back and never committed. A concurrent administrator audit event can cause the final audit-count comparison to fail; run with other administrators signed out. PHP lint and live tests must be performed on IONOS PHP 8.4.

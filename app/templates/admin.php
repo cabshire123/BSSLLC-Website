@@ -16,6 +16,7 @@
   <?php endif; ?>
 </header>
 <main class="admin-wrap">
+<?php if ($user): ?><nav class="title-row" aria-label="Administration sections"><a class="primary link-button" href="admin.php" aria-current="page">Feedback</a><a class="secondary link-button" href="admin-content.php">Catalog and news</a></nav><?php endif; ?>
 <?php if ($notice): ?><div class="success" role="status"><?= bssllcEscape((string)$notice) ?></div><?php endif; ?>
 <?php if ($error): ?><div class="error" role="alert"><?= bssllcEscape($error) ?></div><?php endif; ?>
 <?php if (!$user): ?>
