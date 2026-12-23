@@ -18,7 +18,7 @@ function bssllcRoutes(): array
     ];
 }
 
-function bssllcRender(string $page): void
+function bssllcRender(string $page, array $pageData = []): void
 {
     $routes = bssllcRoutes();
     if (!isset($routes[$page])) {

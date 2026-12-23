@@ -10,4 +10,5 @@ if (!is_file($site) || !is_readable($site)) {
 }
 
 require $site;
-bssllcRender('feedback');
+require dirname($site) . '/feedback-submission.php';
+bssllcRender('feedback', bssllcPrepareFeedbackRequest());
