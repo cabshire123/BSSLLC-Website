@@ -22,3 +22,22 @@
 .services-photo-grid .service-call .service-copy p{margin-bottom:0}
 .stock-disclosure{font-size:.78rem;color:var(--muted);margin:12px 0 0}
 @media(max-width:600px){.services-photo-grid .service-copy{padding:20px}}
+
+/* Administrator login shortcut */
+.header-shortcuts {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+.contact-bar .admin-login-link {
+    color: #eeeeee;
+    border-left: 1px solid #646464;
+    padding-left: 14px;
+    font-weight: normal;
+}
+.contact-bar .admin-login-link:hover {
+    color: #f6d21c;
+    text-decoration: underline;
+}

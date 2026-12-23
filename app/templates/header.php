@@ -13,7 +13,10 @@
   <div class="contact-bar">
     <div class="wrap contact-bar-inner">
       <span>Serving the Gulf Coast from Broussard, Louisiana</span>
+      <div class="header-shortcuts">
       <a href="tel:+13374061646">Call 337-406-1646</a>
+      <a class="admin-login-link" href="admin.php">Admin Login</a>
+    </div>
     </div>
   </div>
   <header class="header">
