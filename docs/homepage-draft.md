@@ -1,0 +1,3 @@
+# Homepage draft
+
+Design: charcoal, safety yellow, white; original Bulldog logo from the supplied BSSLLC website archive. Confirmed address/phone/fax/hours. Existing service categories and training topics are adapted from the legacy pages. This draft does not query or publish pending customer feedback, services or news, and does not enable a new submission form. Contact uses phone links; training and feedback functionality will be implemented separately. Remove the development-only noindex directive only after approved production launch. Public deployment must preserve the IONOS directory-protection .htaccess file.
